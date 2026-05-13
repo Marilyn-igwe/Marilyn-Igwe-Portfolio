@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marilyn Igwe — AI, Data Analytics & Machine Learning Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Outfit:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+a{color:inherit;text-decoration:none}
+[data-theme="light"]{--bg:#ffffff;--bg2:#f9f9f7;--bg3:#f0efe9;--fg:#0a0a0a;--fg2:#5a5955;--fg3:#9b9a94;--border:#e0dfd8;--border2:#c8c7c0;--accent:#1d6e52;--accent-l:#e1f5ee;--accent-m:#1d9e75;--card-bg:#ffffff;--card-border:#f0efe9;--proj-bg:#0a0a0a;--proj-fg:#ffffff;--proj-border:rgba(255,255,255,.08)}
+[data-theme="dark"]{--bg:#0c0c0b;--bg2:#141412;--bg3:#1a1917;--fg:#f0efe9;--fg2:#9b9a94;--fg3:#5a5955;--border:#2a2926;--border2:#3a3936;--accent:#1d9e75;--accent-l:rgba(29,158,117,.12);--accent-m:#5dcaa5;--card-bg:#141412;--card-border:#2a2926;--proj-bg:#0c0c0b;--proj-fg:#f0efe9;--proj-border:rgba(255,255,255,.06)}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--fg);overflow-x:hidden;cursor:none;transition:background .3s,color .3s}
+.cursor-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:9999}
+.cursor-ring{width:32px;height:32px;border:1.5px solid var(--accent);border-radius:50%;position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:9998;transition:width .3s,height .3s,opacity .3s;opacity:.6}
+.cursor-ring.hover{width:56px;height:56px;opacity:.25}
+.site-controls{position:fixed;top:1.55rem;right:8vw;z-index:220;display:flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.72);border:1px solid var(--border);border-radius:100px;padding:.35rem;backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+[data-theme="dark"] .site-controls{background:rgba(12,12,11,.72);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.theme-toggle{width:48px;height:26px;background:var(--border);border-radius:100px;border:none;cursor:none;transition:background .3s;padding:3px;position:relative;flex-shrink:0}
+.theme-toggle-thumb{width:20px;height:20px;background:var(--fg);border-radius:50%;transition:transform .3s,background .3s}
+[data-theme="dark"] .theme-toggle-thumb{transform:translateX(22px);background:var(--accent)}
+.theme-toggle-icon{position:absolute;top:50%;transform:translateY(-50%);font-size:10px;pointer-events:none}
+.theme-toggle-icon.sun{left:6px}.theme-toggle-icon.moon{right:5px;opacity:.5}
+[data-theme="dark"] .theme-toggle-icon.sun{opacity:.3}[data-theme="dark"] .theme-toggle-icon.moon{opacity:1}
+.lang-toggle{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;color:var(--fg);background:transparent;border:1px solid var(--border);border-radius:100px;padding:.42rem .65rem;cursor:none;line-height:1}
+[dir="rtl"] body{font-family:'Outfit',sans-serif}
+[dir="rtl"] .nav-links,[dir="rtl"] .hero-cta,[dir="rtl"] .contact-links,[dir="rtl"] .exp-tags,[dir="rtl"] .proj-stack,[dir="rtl"] .skill-chip-list,[dir="rtl"] .value-strip{direction:rtl}
+[dir="rtl"] .exp-bullets li{padding:.15rem 1rem .15rem 0}
+[dir="rtl"] .exp-bullets li::before{left:auto;right:0}
+[dir="rtl"] .award-list li{direction:rtl}
+[dir="rtl"] .section-header{direction:rtl}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1.75rem 8vw;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:'DM Serif Display',serif;font-size:1.1rem;cursor:none;color:var(--fg)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.1em;color:var(--fg2);text-transform:uppercase;transition:color .2s;cursor:none}
+.nav-links a:hover{color:var(--accent)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 8vw;position:relative;overflow:hidden;gap:4vw}
+#hero-canvas{position:absolute;inset:0;z-index:0;opacity:.5}
+.hero-left{position:relative;z-index:1}
+.hero-tag{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin-bottom:1.75rem;opacity:0;animation:fadeUp .8s ease .3s forwards}
+.hero-name{font-family:'DM Serif Display',serif;font-size:clamp(3rem,7vw,6.5rem);line-height:1.04;letter-spacing:-.025em;color:var(--fg);margin-bottom:1.25rem;padding-bottom:.16em}
+.hero-name span{display:block;overflow:visible;padding-bottom:.04em}
+.hero-name .line{display:inline-block;transform:translateY(110%);animation:slideUp .9s cubic-bezier(.16,1,.3,1) forwards}
+.hero-typed{font-family:'DM Mono',monospace;font-size:clamp(.8rem,1.3vw,1rem);color:var(--fg2);min-height:1.8em;margin-bottom:2.5rem;opacity:0;animation:fadeUp .8s ease .8s forwards}
+.cursor-blink{display:inline-block;width:2px;height:.9em;background:var(--accent);margin-left:2px;animation:blink 1s step-end infinite;vertical-align:middle}
+.hero-cta{display:flex;gap:1.25rem;opacity:0;animation:fadeUp .8s ease 1.1s forwards;flex-wrap:wrap}
+.btn{font-family:'Outfit',sans-serif;font-size:.85rem;padding:.7rem 1.75rem;border-radius:100px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .3s,color .3s;display:inline-flex;align-items:center;gap:.4rem;cursor:none;color:var(--fg)}
+.btn-primary{background:var(--accent);color:#fff!important}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(29,110,82,.3)}
+.btn-secondary{background:transparent;border:1px solid var(--border)}
+.btn-secondary:hover{transform:translateY(-2px);background:var(--bg2)}
+.hero-right{position:relative;z-index:1;display:flex;justify-content:center;align-items:center;opacity:0;animation:fadeUp 1s ease .5s forwards}
+#globe-canvas{width:min(420px,45vw);height:min(420px,45vw);cursor:none}
+.about{padding:10rem 8vw;display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;background:var(--bg)}
+.about-label,.section-label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin-bottom:1.25rem;display:block}
+.about-heading,.section-title{font-family:'DM Serif Display',serif;letter-spacing:-.02em;color:var(--fg)}
+.about-heading{font-size:clamp(1.8rem,3.5vw,3rem);line-height:1.05;margin-bottom:1.75rem}
+.about-body{font-size:.95rem;line-height:1.85;color:var(--fg2)}
+.about-body p{margin-bottom:1.1rem}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.stat-card{padding:1.5rem;border:1px solid var(--card-border);border-radius:16px;background:var(--card-bg);transition:transform .3s,border-color .3s}
+.stat-card:hover{transform:translateY(-4px);border-color:var(--border2)}
+.stat-number{font-family:'DM Serif Display',serif;font-size:2.5rem;line-height:1;letter-spacing:-.02em;margin-bottom:.2rem;color:var(--fg)}
+.stat-label{font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.08em;color:var(--fg3);text-transform:uppercase}
+.experience{padding:8rem 8vw;background:var(--bg2)}
+.section-header{display:flex;align-items:baseline;gap:2rem;margin-bottom:4rem}
+.section-title{font-size:clamp(1.8rem,3.5vw,3rem)}
+.exp-list{display:flex;flex-direction:column;gap:2px}
+.exp-item{background:var(--card-bg);padding:2.25rem;border-radius:6px;position:relative;overflow:hidden;transition:padding-left .35s;cursor:none;border:1px solid var(--card-border)}
+.exp-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.exp-item:hover::before{transform:scaleY(1)}
+.exp-item:hover{padding-left:2.75rem}
+.exp-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem}
+.exp-role{font-size:1rem;font-weight:500;color:var(--fg)}
+.exp-date{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--fg3)}
+.exp-org{font-size:.85rem;color:var(--accent);margin-bottom:.875rem}
+.exp-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.875rem}
+.tag{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.05em;padding:.25rem .7rem;background:var(--bg3);color:var(--fg2);border-radius:100px;border:1px solid var(--border)}
+.exp-bullets{list-style:none;font-size:.855rem;line-height:1.75;color:var(--fg2)}
+.exp-bullets li{padding:.15rem 0 .15rem 1rem;position:relative}
+.exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--border2)}
+.skills{padding:8rem 8vw;background:var(--bg)}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.75rem;margin-top:3.5rem}
+.skill-group{padding:1.875rem;border:1px solid var(--card-border);border-radius:20px;background:var(--card-bg);transition:transform .3s,box-shadow .3s}
+.skill-group:hover{transform:translateY(-5px);box-shadow:0 20px 60px rgba(0,0,0,.08)}
+[data-theme="dark"] .skill-group:hover{box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.skill-icon{font-size:1.4rem;margin-bottom:1rem}
+.skill-title{font-size:.875rem;font-weight:500;margin-bottom:1.1rem;color:var(--fg)}
+.bar-list{display:flex;flex-direction:column;gap:.8rem}
+.bar-label{display:flex;justify-content:space-between;font-family:'DM Mono',monospace;font-size:.67rem;color:var(--fg2);margin-bottom:.35rem}
+.bar-track{height:2px;background:var(--bg3);border-radius:100px;overflow:hidden;border:1px solid var(--border)}
+.bar-fill{height:100%;background:var(--accent);border-radius:100px;width:0%;transition:width 1.4s cubic-bezier(.16,1,.3,1)}
+.projects{padding:8rem 8vw;background:var(--proj-bg)}
+.proj-label{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.15em;color:var(--accent-m);text-transform:uppercase;margin-bottom:1.25rem;display:block}
+.proj-title{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,3.5vw,3rem);color:var(--proj-fg);margin-bottom:4rem}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.25rem}
+.proj-card{padding:2.25rem;border:1px solid var(--proj-border);border-radius:20px;position:relative;overflow:hidden;cursor:none;transition:transform .3s,border-color .3s}
+.proj-card::after{content:'';position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(29,158,117,.07),transparent 40%);opacity:0;transition:opacity .4s}
+.proj-card:hover::after{opacity:1}
+.proj-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.15)}
+.proj-num{font-family:'DM Mono',monospace;font-size:.68rem;color:rgba(255,255,255,.2);margin-bottom:1.25rem}
+.proj-name{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--proj-fg);line-height:1.1;margin-bottom:.75rem}
+.proj-desc{font-size:.855rem;line-height:1.8;color:rgba(255,255,255,.42);margin-bottom:1.25rem}
+[data-theme="dark"] .proj-desc{color:var(--fg2)}
+.proj-stack{display:flex;flex-wrap:wrap;gap:.35rem}
+.proj-tag{font-family:'DM Mono',monospace;font-size:.62rem;padding:.25rem .6rem;border:1px solid rgba(255,255,255,.1);border-radius:100px;color:rgba(255,255,255,.55)}
+.education{padding:8rem 8vw;display:grid;grid-template-columns:1fr 1fr;gap:6vw;background:var(--bg)}
+.edu-card{padding:2.25rem;border:1px solid var(--card-border);border-radius:20px;margin-bottom:1.25rem;background:var(--card-bg);transition:transform .3s}
+.edu-card:hover{transform:translateY(-4px)}
+.edu-degree{font-family:'DM Serif Display',serif;font-size:1.35rem;letter-spacing:-.01em;margin-bottom:.35rem;color:var(--fg)}
+.edu-school{font-size:.875rem;color:var(--accent);margin-bottom:.3rem}
+.edu-detail{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--fg3)}
+.edu-gpa{display:inline-block;padding:.275rem .875rem;background:var(--accent-l);color:var(--accent);border-radius:100px;font-family:'DM Mono',monospace;font-size:.72rem;margin-top:.75rem}
+.award-list{list-style:none;margin-top:1.5rem}
+.award-list li{padding:1.1rem 0;border-bottom:1px solid var(--border);font-size:.875rem;display:flex;gap:.875rem;color:var(--fg2)}
+.award-list li::before{content:'★';color:var(--accent);font-size:.7rem;flex-shrink:0;margin-top:.15rem}
+.contact{padding:10rem 8vw;text-align:center;background:var(--bg2)}
+.contact-heading{font-family:'DM Serif Display',serif;font-size:clamp(2.5rem,6vw,5.5rem);letter-spacing:-.03em;line-height:1;margin-bottom:2rem;color:var(--fg)}
+.contact-heading em{font-style:italic;color:var(--accent)}
+.contact-sub{font-size:.95rem;color:var(--fg3);margin-bottom:2.5rem;max-width:40ch;margin-left:auto;margin-right:auto}
+.contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:.875rem}
+.contact-link{font-family:'DM Mono',monospace;font-size:.75rem;letter-spacing:.06em;padding:.8rem 1.5rem;border:1px solid var(--border);border-radius:100px;color:var(--fg);transition:all .2s;cursor:none}
+.contact-link:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+@keyframes slideUp{to{transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.skill-chip-list{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.4rem}
+.skill-chip{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.04em;padding:.42rem .75rem;background:var(--bg2);color:var(--fg2);border:1px solid var(--border);border-radius:100px}
+.skill-note{font-size:.78rem;line-height:1.65;color:var(--fg3);margin-top:1rem}
+.proj-links{display:flex;gap:.5rem;margin-top:1.25rem;flex-wrap:wrap}
+.proj-link{font-family:'DM Mono',monospace;font-size:.62rem;padding:.35rem .7rem;border:1px solid rgba(255,255,255,.14);border-radius:100px;color:rgba(255,255,255,.55);transition:all .2s;position:relative;z-index:2;cursor:none}
+.proj-link:hover{border-color:var(--accent-m);color:var(--accent-m)}
+.value-strip{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.5rem}
+.value-pill{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;padding:.4rem .75rem;border:1px solid var(--border);border-radius:100px;color:var(--fg2);background:var(--bg2)}
+.resume-modal{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;padding:2rem;background:rgba(10,10,10,.62);backdrop-filter:blur(10px)}
+.resume-modal.open{display:flex}
+.resume-panel{width:min(980px,96vw);height:min(860px,92vh);background:var(--card-bg);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.35);display:grid;grid-template-rows:auto 1fr}
+.resume-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem 1.25rem;border-bottom:1px solid var(--border);background:var(--bg2)}
+.resume-title{font-family:'DM Serif Display',serif;font-size:1.35rem;color:var(--fg)}
+.resume-actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.resume-embed{width:100%;height:100%;border:0;background:var(--bg3)}
+.icon-btn{font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;border:1px solid var(--border);background:var(--card-bg);color:var(--fg);border-radius:100px;padding:.62rem .9rem;cursor:none;transition:all .2s}
+.icon-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.resume-callout{margin-top:1.35rem;padding:1.15rem 1.25rem;border:1px solid var(--border);border-radius:18px;background:var(--bg2);display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.resume-callout strong{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--fg);font-weight:400}
+.resume-callout span{display:block;font-size:.82rem;color:var(--fg2);margin-top:.25rem}
+.case-study-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.25rem}
+.proj-meta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin:1.1rem 0;position:relative;z-index:2}
+.proj-meta-box{padding:.8rem;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.025)}
+.proj-meta-label{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:.25rem}
+.proj-meta-value{font-size:.78rem;color:rgba(255,255,255,.72);line-height:1.45}
+.impact-list{list-style:none;margin:.85rem 0 1rem;position:relative;z-index:2}
+.impact-list li{font-size:.8rem;line-height:1.65;color:rgba(255,255,255,.48);padding:.2rem 0 .2rem 1rem;position:relative}
+.impact-list li::before{content:'✓';position:absolute;left:0;color:var(--accent-m);font-size:.7rem}
+.featured-badge{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-m);border:1px solid rgba(29,158,117,.28);border-radius:100px;padding:.25rem .6rem;display:inline-flex;margin-bottom:.9rem;background:rgba(29,158,117,.08)}
+.hackathons{padding:8rem 8vw;background:var(--proj-bg);position:relative;overflow:hidden}
+.hackathons::before{content:'';position:absolute;inset:0;background:radial-gradient(900px circle at 85% 10%,rgba(29,158,117,.08),transparent 42%),radial-gradient(700px circle at 5% 75%,rgba(0,255,174,.045),transparent 40%);pointer-events:none}
+.hack-intro{max-width:720px;color:rgba(255,255,255,.48);font-size:.92rem;line-height:1.85;margin:-2.6rem 0 3rem;position:relative;z-index:1}
+.hack-list{display:flex;flex-direction:column;gap:1.4rem;position:relative;z-index:1}
+.hack-card{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(320px,1.1fr);gap:2rem;align-items:stretch;padding:1.2rem;border:1px solid var(--proj-border);border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.015));position:relative;overflow:hidden;transition:transform .3s,border-color .3s;cursor:none}
+.hack-card::after{content:'';position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx,50%) var(--my,50%),rgba(29,158,117,.08),transparent 42%);opacity:0;transition:opacity .4s;pointer-events:none}
+.hack-card:hover{transform:translateY(-5px);border-color:rgba(29,158,117,.35)}
+.hack-card:hover::after{opacity:1}
+.hack-photo{min-height:330px;border-radius:18px;border:1px dashed rgba(29,158,117,.45);background:linear-gradient(135deg,rgba(29,158,117,.12),rgba(255,255,255,.025));display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;position:relative;overflow:hidden;z-index:1}
+.hack-photo::before{content:'';position:absolute;inset:1rem;border:1px solid rgba(255,255,255,.06);border-radius:14px;pointer-events:none}
+.hack-photo span{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.48);line-height:1.9}
+.hack-content{padding:1.4rem 1.2rem 1.4rem 0;position:relative;z-index:2}
+.hack-kicker{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-m);margin-bottom:.9rem}
+.hack-name{font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,3vw,2.45rem);line-height:1.05;color:var(--proj-fg);margin-bottom:.8rem;letter-spacing:-.02em}
+.hack-org{font-family:'DM Mono',monospace;font-size:.72rem;line-height:1.7;color:var(--accent-m);letter-spacing:.04em;margin-bottom:1.35rem}
+.hack-desc{font-size:.9rem;line-height:1.9;color:rgba(255,255,255,.5);margin-bottom:1.15rem}
+.hack-points{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .9rem;margin:1.2rem 0;position:relative;z-index:2}
+.hack-points li{font-size:.78rem;color:rgba(255,255,255,.52);line-height:1.55;padding-left:1rem;position:relative}
+.hack-points li::before{content:'✦';position:absolute;left:0;color:var(--accent-m);font-size:.62rem;top:.15rem}
+.hack-badge{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent-m);border:1px solid rgba(29,158,117,.5);border-radius:0;padding:.55rem .9rem;display:inline-flex;margin-top:.65rem;background:rgba(29,158,117,.1);box-shadow:0 0 24px rgba(29,158,117,.12)}
+.hack-stack{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:1.1rem}
+.hack-tag{font-family:'DM Mono',monospace;font-size:.6rem;padding:.28rem .62rem;border:1px solid rgba(255,255,255,.1);border-radius:100px;color:rgba(255,255,255,.45)}
+@media(max-width:860px){.hack-card{grid-template-columns:1fr}.hack-content{padding:0 .35rem .8rem}.hack-photo{min-height:240px}.hack-points{grid-template-columns:1fr}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:8rem}.hero-right{display:none}.about,.education{grid-template-columns:1fr}.nav-links{display:none}.site-controls{right:1rem;top:1rem}.contact{padding-bottom:12rem}}
+
+/* FINAL EMERALD COLOR OVERRIDES — removes blue accent */
+:root,
+[data-theme="light"]{
+  --accent:#1d6e52!important;
+  --accent-m:#1d9e75!important;
+  --accent-l:#e1f5ee!important;
+}
+[data-theme="dark"]{
+  --accent:#1d9e75!important;
+  --accent-m:#5dcaa5!important;
+  --accent-l:rgba(29,158,117,.12)!important;
+}
+.hero-name .line[style],
+.hero-tag,
+.about-label,
+.section-label,
+.proj-label,
+.hack-kicker,
+.hack-org,
+.hack-badge,
+.featured-badge,
+.nav-links a:hover,
+.edu-school,
+.contact-heading em{
+  color:var(--accent)!important;
+}
+.btn-primary,
+.contact-link:hover{
+  background:var(--accent)!important;
+  border-color:var(--accent)!important;
+  color:#fff!important;
+}
+.cursor-dot{background:var(--accent)!important}
+.cursor-ring{border-color:var(--accent)!important}
+.cursor-blink{background:var(--accent)!important}
+.theme-toggle-thumb{background:var(--fg)!important}
+[data-theme="dark"] .theme-toggle-thumb{background:var(--accent)!important}
+
+
+/* NAV + TOGGLE LAYOUT FIX */
+nav{
+  padding:1.45rem 6vw!important;
+  gap:1.25rem;
+}
+.nav-right{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:1.25rem;
+  min-width:0;
+}
+.nav-links{
+  gap:1.55rem!important;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+.site-controls.nav-controls{
+  position:relative!important;
+  top:auto!important;
+  right:auto!important;
+  z-index:120!important;
+  flex-shrink:0;
+  transform:none;
+}
+@media(max-width:1120px){
+  .nav-links{gap:1rem!important}
+  .nav-links a{font-size:.66rem!important}
+  .site-controls.nav-controls{transform:scale(.92);transform-origin:right center}
+}
+@media(max-width:860px){
+  nav{padding:1rem 1.1rem!important}
+  .nav-right{margin-left:auto}
+  .nav-links{display:none!important}
+  .site-controls.nav-controls{right:auto!important;top:auto!important;transform:scale(.94)}
+}
+
+
+
+/* FINAL RESPONSIVE PROJECT SECTION FIX */
+.projects{
+  padding:8rem clamp(1.25rem, 6vw, 7rem) !important;
+}
+
+.case-study-grid{
+  display:grid !important;
+  grid-template-columns:repeat(3, minmax(0, 1fr)) !important;
+  gap:1.5rem !important;
+  align-items:start !important;
+  width:100% !important;
+  max-width:1500px !important;
+  margin:0 auto !important;
+}
+
+.proj-card{
+  min-width:0 !important;
+  width:100% !important;
+  height:auto !important;
+  padding:clamp(1.35rem, 2vw, 2.25rem) !important;
+}
+
+.project-visual{
+  width:100% !important;
+  height:auto !important;
+  aspect-ratio:16 / 10 !important;
+  margin:1.35rem 0 1.2rem !important;
+  border-radius:18px !important;
+  overflow:hidden !important;
+  display:flex !important;
+  align-items:center !important;
+  justify-content:center !important;
+  position:relative !important;
+  z-index:2 !important;
+}
+
+.project-visual.has-image{
+  background:#fff!important;
+  border:1px solid rgba(29,158,117,.22)!important;
+  padding:10px!important;
+}
+
+.project-visual.has-image img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  display:block!important;
+  background:#fff!important;
+  border-radius:12px!important;
+}
+
+.project-visual.placeholder{
+  background:linear-gradient(135deg,rgba(29,158,117,.12),rgba(255,255,255,.025))!important;
+  border:1px dashed rgba(29,158,117,.45)!important;
+  padding:.75rem!important;
+}
+
+.project-visual.project-visual.placeholder span{
+  font-family:'DM Mono',monospace !important;
+  font-size:.64rem !important;
+  letter-spacing:.12em !important;
+  text-transform:uppercase !important;
+  color:rgba(255,255,255,.48) !important;
+  line-height:1.7 !important;
+  text-align:center !important;
+}
+
+.project-visual.placeholder small{
+  display:block !important;
+  font-size:.56rem !important;
+  letter-spacing:.08em !important;
+  color:rgba(255,255,255,.28) !important;
+  margin-top:.4rem !important;
+}
+
+@media(max-width:1200px){
+  .case-study-grid{
+    grid-template-columns:repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media(max-width:760px){
+  .projects{
+    padding:6rem 1.1rem !important;
+  }
+
+  .case-study-grid{
+    grid-template-columns:1fr !important;
+  }
+
+  .project-visual{
+    aspect-ratio:4 / 3 !important;
+  }
+
+  .proj-meta{
+    grid-template-columns:1fr !important;
+  }
+}
+
+
+/* BULLETPROOF IMAGE FIX */
+.project-visual.has-image{
+  background:#fff!important;
+  border:1px solid rgba(29,158,117,.22)!important;
+  padding:10px!important;
+}
+.project-visual.has-image img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  display:block!important;
+  background:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+}
+
+
+/* FINAL HACKATHON PHOTO FIX */
+.hack-photo{
+  width:100%!important;
+  min-height:0!important;
+  aspect-ratio:4 / 3!important;
+  border-radius:18px!important;
+  position:relative!important;
+  overflow:hidden!important;
+  z-index:1!important;
+}
+
+.hack-photo.has-image{
+  padding:12px!important;
+  border:1px solid rgba(29,158,117,.28)!important;
+  background:#fff!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+
+.hack-photo.has-image::before{
+  display:none!important;
+}
+
+.hack-photo.has-image img{
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  display:block!important;
+  background:#fff!important;
+  opacity:1!important;
+  visibility:visible!important;
+  border-radius:12px!important;
+}
+
+.hack-photo.placeholder{
+  border:1px dashed rgba(29,158,117,.45)!important;
+  background:linear-gradient(135deg,rgba(29,158,117,.12),rgba(255,255,255,.025))!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+  padding:2rem!important;
+}
+
+.hack-photo.placeholder::before{
+  content:''!important;
+  position:absolute!important;
+  inset:1rem!important;
+  border:1px solid rgba(255,255,255,.06)!important;
+  border-radius:14px!important;
+  pointer-events:none!important;
+}
+
+@media(max-width:860px){
+  .hack-photo{
+    aspect-ratio:4 / 3!important;
+  }
+}
+
+.hack-photo.has-image{
+  padding:0!important;
+  background:#111!important;
+  border:1px solid rgba(29,158,117,.28)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+}
+
+.hack-photo.has-image img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  display:block!important;
+}
+
+
+</style>
+
+<style>
+.hack-photo.has-image{
+  padding:12px!important;
+  background:#111!important;
+  overflow:hidden!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+.hack-photo.has-image::before{
+  display:none!important;
+}
+.hack-photo.has-image img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  display:block!important;
+  border-radius:14px!important;
+}
+</style>
+
+</head>
+<body>
+<div class="cursor-dot" id="cDot"></div>
+<div class="cursor-ring" id="cRing"></div>
+<nav>
+  <div class="nav-logo">MI</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+    <li><a href="#about" data-i18n="navAbout">About</a></li>
+    <li><a href="#experience" data-i18n="navWork">Work</a></li>
+    <li><a href="#skills" data-i18n="navSkills">Skills</a></li>
+    <li><a href="#projects" data-i18n="navProjects">Projects</a></li>
+    <li><a href="#hackathons" data-i18n="navHackathons">Hackathons</a></li>
+      <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+    </ul>
+    <div class="site-controls nav-controls" aria-label="Site controls">
+      <button class="lang-toggle" id="langBtn" aria-label="Switch language">AR</button>
+      <button class="theme-toggle" id="themeBtn" aria-label="Toggle dark mode">
+        <div class="theme-toggle-thumb"></div>
+        <span class="theme-toggle-icon sun">☀</span>
+        <span class="theme-toggle-icon moon">☽</span>
+      </button>
+    </div>
+  </div>
+</nav>
+<section class="hero" id="home">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-left">
+    <div class="hero-tag" data-i18n="heroTag">AI · Data Analytics · Machine Learning · Dubai, UAE</div>
+    <h1 class="hero-name">
+      <span><span class="line">Marilyn</span></span>
+      <span><span class="line" style="animation-delay:.08s;color:var(--accent)!important;font-style:italic">Igwe.</span></span>
+    </h1>
+    <div class="hero-typed"><span id="typedTxt"></span><span class="cursor-blink"></span></div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary" data-i18n="viewProjects">View Projects →</a>
+      <button class="btn btn-secondary" id="viewResumeBtn" type="button">View Resume</button>
+      <a href="#contact" class="btn btn-secondary" data-i18n="contactBtn">Contact</a>
+    </div>
+  </div>
+  <div class="hero-right"><canvas id="globe-canvas"></canvas></div>
+</section>
+<section class="about" id="about">
+  <div class="reveal">
+    <span class="about-label" data-i18n="aboutLabel">About</span>
+    <h2 class="about-heading" data-i18n-html="aboutHeading">Building Intelligent<br>Data Systems<br><em style="font-style:italic;color:var(--accent)">with Impact.</em></h2>
+    <div class="about-body">
+      <p data-i18n="aboutP1">I am a Computing & Information Technology student at Rochester Institute of Technology Dubai, graduating in May 2027, with a focus on artificial intelligence, machine learning, and data analytics.</p>
+      <p data-i18n="aboutP2">My work centers on building intelligent systems that transform raw data into practical insights through predictive models, analytics dashboards, and scalable database solutions. I enjoy solving real-world problems using data-driven approaches that improve decision-making, operational efficiency, and system performance.</p>
+      <p data-i18n="aboutP2">My experience spans machine learning, enterprise analytics, business intelligence, and database engineering across healthcare, government, and innovation-focused environments. My medical background additionally provides domain insight for healthcare-related data and analytical systems. Alongside technical development, I enjoy collaborating with teams, presenting ideas, and contributing to projects with meaningful real-world impact.</p>
+      <div class="value-strip">
+        <span class="value-pill">Machine Learning</span>
+        <span class="value-pill">Data Analytics</span>
+        <span class="value-pill">Enterprise AI</span>
+      </div>
+      <div class="resume-callout">
+        <div><strong>Resume Snapshot</strong><span>PDF CV available for quick recruiter review.</span></div>
+        <button class="btn btn-primary resume-open" type="button">View Resume</button>
+      </div>
+    </div>
+  </div>
+  <div class="reveal" style="transition-delay:.2s">
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-number" style="color:var(--accent)">3.7</div><div class="stat-label">RIT GPA</div></div>
+      <div class="stat-card"><div class="stat-number">3.8</div><div class="stat-label">Med School GPA</div></div>
+      <div class="stat-card"><div class="stat-number" style="color:var(--accent)">5K+</div><div class="stat-label">ML Dataset Records</div></div>
+      <div class="stat-card"><div class="stat-number">2×</div><div class="stat-label">Innovation Awards</div></div>
+    </div>
+  </div>
+</section>
+<section class="experience" id="experience">
+  <div class="section-header reveal"><span class="section-label" data-i18n="workLabel">Work</span><h2 class="section-title" data-i18n="experienceTitle">Experience</h2></div>
+  <div class="exp-list reveal">
+    <div class="exp-item">
+      <div class="exp-header"><div class="exp-role">Data Analyst Intern</div><div class="exp-date">2025</div></div>
+      <div class="exp-org">GDRFA — General Directorate of Residency & Foreigners Affairs · Dubai</div>
+      <div class="exp-tags"><span class="tag">React.js</span><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Gradio</span></div>
+      <ul class="exp-bullets">
+        <li>Designed KPI dashboards used by senior leadership to monitor government service performance</li>
+        <li>Large-scale EDA with SQL & Python to identify operational inefficiencies</li>
+        <li>Presented insights directly to senior government leadership, driving digital transformation</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header"><div class="exp-role">Data Analyst Intern</div><div class="exp-date">2025</div></div>
+      <div class="exp-org">Virufy · California, USA</div>
+      <div class="exp-tags"><span class="tag">MySQL</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Power BI</span><span class="tag">Excel</span></div>
+      <ul class="exp-bullets">
+        <li>Statistical analyses across large healthcare datasets to uncover optimization opportunities</li>
+        <li>Designed dashboards and collaborated cross-functionally to define strategic KPIs</li>
+      </ul>
+    </div>
+    <div class="exp-item">
+      <div class="exp-header"><div class="exp-role">Database & IT Support Intern</div><div class="exp-date">2017–2019</div></div>
+      <div class="exp-org">International Realty Oil-Co · Dubai</div>
+      <div class="exp-tags"><span class="tag">MySQL</span><span class="tag">Excel</span></div>
+      <ul class="exp-bullets">
+        <li>Managed 500+ client records, improving retrieval efficiency by 15%</li>
+        <li>Digitized 200+ legacy documents, cutting manual workload by 25%</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="skills" id="skills">
+  <div class="section-header reveal"><span class="section-label" data-i18n="toolkitLabel">Toolkit</span><h2 class="section-title" data-i18n="skillsTitle">Skills</h2></div>
+  <div class="skills-grid">
+    <div class="skill-group reveal">
+      <div class="skill-icon">🤖</div><div class="skill-title">Machine Learning & AI</div>
+      <div class="skill-chip-list">
+        <span class="skill-chip">Scikit-learn</span><span class="skill-chip">XGBoost</span><span class="skill-chip">SMOTE</span><span class="skill-chip">Model Evaluation</span><span class="skill-chip">Clinical Data Analysis</span><span class="skill-chip">RapidMiner</span>
+      </div>
+      <p class="skill-note">Built predictive pipelines with attention to class imbalance, feature preparation, model benchmarking, and interpretable evaluation metrics.</p>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:.1s">
+      <div class="skill-icon">💻</div><div class="skill-title">Programming & Databases</div>
+      <div class="skill-chip-list">
+        <span class="skill-chip">Python</span><span class="skill-chip">SQL</span><span class="skill-chip">Pandas</span><span class="skill-chip">NumPy</span><span class="skill-chip">MySQL</span><span class="skill-chip">MariaDB</span><span class="skill-chip">Java</span><span class="skill-chip">Spring Boot</span><span class="skill-chip">Linux</span><span class="skill-chip">HTML/CSS</span>
+      </div>
+      <p class="skill-note">Comfortable designing relational schemas, querying operational data, cleaning datasets, and building maintainable data workflows.</p>
+    </div>
+    <div class="skill-group reveal" style="transition-delay:.2s">
+      <div class="skill-icon">📊</div><div class="skill-title">Analytics, Dashboards & Product Delivery</div>
+      <div class="skill-chip-list">
+        <span class="skill-chip">Power BI</span><span class="skill-chip">Matplotlib</span><span class="skill-chip">React.js</span><span class="skill-chip">Gradio</span><span class="skill-chip">Excel</span><span class="skill-chip">KPI Design</span><span class="skill-chip">Stakeholder Reporting</span>
+      </div>
+      <p class="skill-note">Experience turning raw data into executive dashboards, performance insights, and clear recommendations for non-technical stakeholders.</p>
+    </div>
+  </div>
+</section>
+<section class="projects" id="projects">
+  <span class="proj-label" data-i18n="projectsLabel">Projects</span>
+  <h2 class="proj-title reveal" data-i18n="selectedWork">Selected Work</h2>
+  <div class="case-study-grid">
+    <div class="proj-card reveal">
+      <span class="featured-badge">Healthcare ML Case Study</span>
+      <div class="proj-num">01</div><div class="proj-name">Stroke Risk Prediction</div>
+      <div class="proj-desc">End-to-end healthcare prediction workflow using 5,110 patient records, built to compare model performance while handling severe class imbalance.</div>
+      <div class="project-visual has-image">
+       <img src="./logisticregressionroc.png" alt="Stroke Risk Prediction ROC Curve">
+      </div>
+      <div class="proj-meta">
+        <div class="proj-meta-box"><div class="proj-meta-label">Problem</div><div class="proj-meta-value">Identify stroke-risk patterns from clinical features</div></div>
+        <div class="proj-meta-box"><div class="proj-meta-label">Outcome</div><div class="proj-meta-value">Benchmarked models with ROC-AUC, F1, and confusion matrices</div></div>
+      </div>
+      <ul class="impact-list">
+        <li>Built a reproducible KDD pipeline from preprocessing to model evaluation</li>
+        <li>Compared Logistic Regression, Random Forest, Naive Bayes, and XGBoost</li>
+        <li>Applied SMOTE and class weighting to improve minority-class learning</li>
+      </ul>
+      <div class="proj-stack"><span class="proj-tag">Python</span><span class="proj-tag">XGBoost</span><span class="proj-tag">Scikit-learn</span><span class="proj-tag">SMOTE</span><span class="proj-tag">RapidMiner</span></div>
+      <div class="proj-links"><a href="https://github.com/Marilyn-igwe/Stroke_Risk_Prediction_ML" class="proj-link" target="_blank">GitHub ↗</a><a href="#contact" class="proj-link">Add Live Demo</a><a href="#contact" class="proj-link">Case Study Soon</a></div>
+    </div>
+    <div class="proj-card reveal" style="transition-delay:.1s">
+      <span class="featured-badge">Database Engineering</span>
+      <div class="proj-num">02</div><div class="proj-name">Hospital Database System</div>
+      <div class="proj-desc">A normalized hospital management database designed for patient, appointment, treatment, and operational record workflows.</div>
+      <div class="project-visual has-image">
+        <img src="./hospitalDatabaseManagementSystem.png" alt="Hospital Database System ERD">
+      </div>
+      <div class="proj-meta">
+        <div class="proj-meta-box"><div class="proj-meta-label">Scope</div><div class="proj-meta-value">15+ entities with ER modeling and relationships</div></div>
+        <div class="proj-meta-box"><div class="proj-meta-label">Impact</div><div class="proj-meta-value">Reduced redundant structures by 40%</div></div>
+      </div>
+      <ul class="impact-list">
+        <li>Designed relational schema using MariaDB and SQL</li>
+        <li>Created advanced queries for scheduling and treatment tracking</li>
+        <li>Used Spring Boot and Java to support maintainable application structure</li>
+      </ul>
+      <div class="proj-stack"><span class="proj-tag">Java</span><span class="proj-tag">Spring Boot</span><span class="proj-tag">MariaDB</span><span class="proj-tag">SQL</span><span class="proj-tag">ERD</span></div>
+      <div class="proj-links"><a href="https://github.com/Marilyn-igwe/hospital-database-management-system" class="proj-link" target="_blank">GitHub ↗</a><a href="#contact" class="proj-link">Add Repository</a><a href="#contact" class="proj-link">Architecture Notes</a></div>
+    </div>
+    <div class="proj-card reveal" style="transition-delay:.2s">
+      <span class="featured-badge">Enterprise AI</span>
+      <div class="proj-num">03</div><div class="proj-name">Government KPI Dashboards</div>
+      <div class="proj-desc">Interactive KPI dashboards built during GDRFA internship to support service-performance monitoring and operational decision-making.</div>
+      <div class="proj-meta">
+        <div class="proj-meta-box"><div class="proj-meta-label">Audience</div><div class="proj-meta-value">Senior leadership and operational stakeholders</div></div>
+        <div class="proj-meta-box"><div class="proj-meta-label">Value</div><div class="proj-meta-value">Clear trend monitoring and inefficiency discovery</div></div>
+      </div>
+      <ul class="impact-list">
+        <li>Converted complex datasets into executive-ready dashboards</li>
+        <li>Used EDA with Python, SQL, Power BI, and Excel</li>
+        <li>Presented actionable findings supporting digital transformation</li>
+      </ul>
+      <div class="proj-stack"><span class="proj-tag">React.js</span><span class="proj-tag">Power BI</span><span class="proj-tag">Pandas</span><span class="proj-tag">Excel</span><span class="proj-tag">Gradio</span></div>
+      <div class="proj-links"><a href="#contact" class="proj-link">Case Study</a><a href="#experience" class="proj-link">Related Work</a><a href="#contact" class="proj-link">Add Screenshots</a></div>
+    </div>
+  </div>
+</section>
+<section class="hackathons" id="hackathons">
+  <span class="proj-label" data-i18n="hackathonsLabel">Hackathons</span>
+  <h2 class="proj-title reveal" data-i18n="hackathonsTitle">Hackathons & Innovation</h2>
+  <p class="hack-intro reveal">Competitive innovation work across AI, sustainability, agriculture, and public-impact technology — combining research, rapid solution planning, and confident pitch delivery.</p>
+  <div class="hack-list">
+    <div class="hack-card reveal">
+      <div class="hack-photo has-image" aria-label="Photo for AI for Sustainability Hackathon">
+  <img src="./hackathoncertificate.png"
+       alt="AI for Sustainability Hackathon 2025">
+</div>
+      <div class="hack-content">
+        <div class="hack-kicker">AI · Sustainability · International Collaboration</div>
+        <h3 class="hack-name">AI for Sustainability Hackathon 2025</h3>
+        <div class="hack-org">Winner — Sorbonne University Abu Dhabi & Delegation of the European Union in the United Arab Emirates</div>
+        <p class="hack-desc">Collaborated in a multidisciplinary team to develop AI-driven sustainability solutions focused on practical environmental and societal impact.</p>
+        <ul class="hack-points">
+          <li>AI-driven sustainability innovation</li>
+          <li>Cross-functional teamwork</li>
+          <li>Rapid prototyping and pitch strategy</li>
+          <li>International academic and EU collaboration</li>
+        </ul>
+        <div class="hack-stack"><span class="hack-tag">AI</span><span class="hack-tag">Machine Learning</span><span class="hack-tag">Data Analytics</span><span class="hack-tag">Sustainability</span><span class="hack-tag">Pitching</span></div>
+        <div class="hack-badge">Winner Team</div>
+      </div>
+    </div>
+      <div class="hack-card reveal" style="transition-delay:.12s">
+
+  <div class="hack-photo has-image" aria-label="Photo for AgriMatch Hackathon">
+    <img src="./agrimatch-presentation.jpeg?v=2"
+         alt="AgriMatch Presentation">
+  </div>
+
+  <div class="hack-content">
+    <div class="hack-kicker">
+      AgriTech · Marketplace Systems · Supply Planning
+    </div>
+
+    <h3 class="hack-name">AgriMatch</h3>
+
+    <div class="hack-org">
+      Emirates Agriculture Conference & Exhibition Hackathon ·
+      Al Ain, UAE · Apr 22–26, 2026
+    </div>
+
+    <p class="hack-desc">
+      Worked with a team to propose a digital marketplace concept
+      connecting farmers and buyers before harvest, helping reduce
+      uncertainty, improve demand visibility, and support smarter
+      agricultural supply planning.
+    </p>
+
+    <ul class="hack-points">
+      <li>Contributed to research and market analysis</li>
+      <li>Supported solution planning and feature definition</li>
+      <li>Helped shape pitch development</li>
+      <li>Presented the concept on the Youth Stage</li>
+    </ul>
+
+    <div class="hack-stack">
+      <span class="hack-tag">AgriTech</span>
+      <span class="hack-tag">Marketplace</span>
+      <span class="hack-tag">Sustainability</span>
+      <span class="hack-tag">Data-Driven Planning</span>
+      <span class="hack-tag">Pitch Delivery</span>
+    </div>
+
+    <div class="hack-badge">Finalist Team</div>
+  </div>
+
+</div>
+    </div>
+  </div>
+</section>
+<section class="education" id="education">
+  <div class="reveal">
+    <span class="about-label">Education</span>
+    <h2 class="about-heading" style="margin-bottom:2rem"> Computing.<br><em style="font-style:italic;color:var(--accent)">With Clinical Insight.</em></h2>
+    <div class="edu-card"><div class="edu-degree">B.Sc. Computing & Information Technology</div><div class="edu-school">Rochester Institute of Technology</div><div class="edu-detail">2023 — 2027 · Dubai Campus</div><div class="edu-gpa">GPA 3.7 — Dean's List Every Semester</div></div>
+    <div class="edu-card"><div class="edu-degree">MD, Doctor of Medicine</div><div class="edu-school">St. George's School of Medicine</div><div class="edu-detail">2020 — 2023</div><div class="edu-gpa">GPA 3.8</div></div>
+  </div>
+  <div class="reveal" style="transition-delay:.15s">
+    <span class="about-label">Awards & Recognition</span>
+    <ul class="award-list">
+      <li>AI for Sustainability Hackathon 2025 — <strong>Winner</strong>, Sorbonne University Abu Dhabi & Delegation of the European Union in the UAE</li>
+      <li>AgriMatch — <strong>Finalist Team</strong>, Emirates Agriculture Conference & Exhibition Hackathon, Al Ain UAE</li>
+      <li>Dean's List — Spring 2024, Fall 2023, Spring 2023</li>
+      <li>MySQL Essential Training · LinkedIn Learning, 2025</li>
+    </ul>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <h2 class="contact-heading reveal" data-i18n-html="contactHeading">Let's build<br>something <em>great.</em></h2>
+  <p class="contact-sub reveal" style="transition-delay:.1s" data-i18n="contactSub">Open to internships, analyst roles, and research opportunities in AI, data analytics, machine learning, enterprise analytics, and intelligent systems.</p>
+  <div class="contact-links reveal" style="transition-delay:.2s">
+    <a href="mailto:ci7124@rit.edu" class="contact-link">✉ ci7124@rit.edu</a>
+    <a href="https://www.linkedin.com/in/marilyn-igwe/" class="contact-link" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/Marilyn-igwe" class="contact-link" target="_blank">GitHub ↗</a>
+    <a href="tel:+971509259893" class="contact-link">+971 50 925 9893</a>
+  </div>
+</section>
+<div class="resume-modal" id="resumeModal" aria-hidden="true" role="dialog" aria-label="Resume PDF viewer">
+  <div class="resume-panel">
+    <div class="resume-head">
+      <div class="resume-title">Marilyn Igwe — Resume</div>
+      <div class="resume-actions">
+        <a class="icon-btn" href="marilyn_igwe_cv.pdf" target="_blank">Open PDF</a>
+        <a class="icon-btn" href="marilyn_igwe_cv.pdf" download>Download</a>
+        <button class="icon-btn" id="closeResumeBtn" type="button">Close</button>
+      </div>
+    </div>
+    <iframe class="resume-embed" src="marilyn_igwe_cv.pdf#view=FitH" title="Marilyn Igwe CV PDF"></iframe>
+  </div>
+</div>
+<script>
+const html=document.documentElement;
+const resumeModal=document.getElementById('resumeModal');
+const openResume=()=>{resumeModal.classList.add('open');resumeModal.setAttribute('aria-hidden','false')};
+const closeResume=()=>{resumeModal.classList.remove('open');resumeModal.setAttribute('aria-hidden','true')};
+document.querySelectorAll('#viewResumeBtn,.resume-open').forEach(btn=>btn.addEventListener('click',openResume));
+document.getElementById('closeResumeBtn').addEventListener('click',closeResume);
+resumeModal.addEventListener('click',e=>{if(e.target===resumeModal)closeResume()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeResume()});
+document.getElementById('themeBtn').addEventListener('click',()=>{html.dataset.theme=html.dataset.theme==='dark'?'light':'dark'});
+const i18n={
+  en:{heroTag:'AI · Data Analytics · Machine Learning · Dubai, UAE',navAbout:'About',navWork:'Work',navSkills:'Skills',navProjects:'Projects',navHackathons:'Hackathons',navContact:'Contact',viewProjects:'View Projects →',contactBtn:'Contact',aboutLabel:'About',aboutHeading:'Building Intelligent<br>Data Systems<br><em style="font-style:italic;color:var(--accent)">with Impact.</em>',aboutP1:"I'm a Computing & Information Technology student at RIT focused on AI, machine learning, data analytics, and intelligent systems. I build predictive models, dashboards, and data workflows that turn complex information into practical decisions.",aboutP2:'My medical background gives me added domain insight for healthcare-related datasets, but my core focus is broader: machine learning, analytics, databases, and enterprise-ready AI solutions.',workLabel:'Work',experienceTitle:'Experience',toolkitLabel:'Toolkit',skillsTitle:'Skills',projectsLabel:'Projects',selectedWork:'Selected Work',hackathonsLabel:'Hackathons',hackathonsTitle:'Hackathons & Innovation',contactHeading:"Let's build<br>something <em>great.</em>",contactSub:'Open to internships, analyst roles, and research opportunities in AI, data analytics, machine learning, enterprise analytics, and intelligent systems.',phrases:['AI & Data Analyst building intelligent systems','Data analyst focused on enterprise insights','Machine learning for real-world decision support','Python · SQL · Power BI · Machine Learning']},
+  ar:{heroTag:'الذكاء الاصطناعي الصحي · تحليل البيانات · دبي، الإمارات',navAbout:'نبذة',navWork:'الخبرة',navSkills:'المهارات',navProjects:'المشاريع',navHackathons:'الهاكاثونات',navContact:'التواصل',viewProjects:'عرض المشاريع ←',contactBtn:'تواصل',aboutLabel:'نبذة',aboutHeading:'حيث يلتقي الطب<br>بتعلّم الآلة<br><em style="font-style:italic;color:var(--accent)">والذكاء الاصطناعي.</em>',aboutP1:'أنا طالبة في الحوسبة وتقنية المعلومات في RIT، ولدي خلفية طبية من St. George\'s School of Medicine — أجمع بين الفهم السريري وعلوم البيانات وتعلّم الآلة والتحليلات المؤسسية.',aboutP2:'أبني أنظمة عملية تحوّل البيانات المعقدة إلى قرارات أوضح: نماذج تنبؤية في الرعاية الصحية، ولوحات مؤشرات تشغيلية، وأدوات قائمة على قواعد البيانات تركز على الاعتمادية وسهولة الاستخدام والأثر القابل للقياس.',workLabel:'الخبرة',experienceTitle:'الخبرات العملية',toolkitLabel:'الأدوات',skillsTitle:'المهارات',projectsLabel:'المشاريع',selectedWork:'أعمال مختارة',hackathonsLabel:'الهاكاثونات',hackathonsTitle:'الهاكاثونات والابتكار',contactHeading:'لنبنِ شيئًا<br><em>مميزًا.</em>',contactSub:'متاحة لفرص التدريب، وأدوار تحليل البيانات، وفرص البحث في علوم البيانات، والتحليلات المؤسسية، وتعلّم الآلة، والذكاء الاصطناعي الصحي.',phrases:['طالبة حوسبة وخلفية طبية تبني أنظمة ذكاء اصطناعي صحية','محللة بيانات تركّز على الرؤى المؤسسية','تعلّم آلة للأثر السريري والتشغيلي','Python · SQL · Power BI · Machine Learning']}
+};
+let currentLang='en';
+let phrases=i18n.en.phrases;
+function setLang(lang){currentLang=lang;html.lang=lang;html.dir=lang==='ar'?'rtl':'ltr';document.getElementById('langBtn').textContent=lang==='ar'?'EN':'AR';document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(i18n[lang][k])el.textContent=i18n[lang][k]});document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml;if(i18n[lang][k])el.innerHTML=i18n[lang][k]});phrases=i18n[lang].phrases;pi=0;ci=0;del=false;wt=0;}
+document.getElementById('langBtn').addEventListener('click',()=>setLang(currentLang==='en'?'ar':'en'));
+const cd=document.getElementById('cDot'),cr=document.getElementById('cRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cd.style.left=mx+'px';cd.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;cr.style.left=rx+'px';cr.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.lang-toggle,.exp-item,.skill-group,.stat-card,.proj-card,.edu-card').forEach(el=>{el.addEventListener('mouseenter',()=>cr.classList.add('hover'));el.addEventListener('mouseleave',()=>cr.classList.remove('hover'))});
+const pc=document.getElementById('hero-canvas'),pctx=pc.getContext('2d');
+function rsz(){pc.width=window.innerWidth;pc.height=window.innerHeight}
+rsz();window.addEventListener('resize',rsz);
+const pts=Array.from({length:60},()=>({x:Math.random()*1920,y:Math.random()*1080,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.2+.4,a:Math.random()*.35+.1}));
+let hmx=960,hmy=540;
+document.addEventListener('mousemove',e=>{hmx=e.clientX;hmy=e.clientY});
+function ploop(){pctx.clearRect(0,0,pc.width,pc.height);const isDark=html.dataset.theme==='dark';pts.forEach(p=>{const dx=p.x-hmx,dy=p.y-hmy,d=Math.sqrt(dx*dx+dy*dy);if(d<100){p.vx+=dx/d*.015;p.vy+=dy/d*.015}p.vx*=.99;p.vy*=.99;p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>pc.width)p.vx*=-1;if(p.y<0||p.y>pc.height)p.vy*=-1;pctx.beginPath();pctx.arc(p.x,p.y,p.r,0,Math.PI*2);pctx.fillStyle=`rgba(${isDark?'29,158,117':'29,110,82'},${p.a})`;pctx.fill()});for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const dx=pts[i].x-pts[j].x,dy=pts[i].y-pts[j].y,d=Math.sqrt(dx*dx+dy*dy);if(d<90){pctx.beginPath();pctx.moveTo(pts[i].x,pts[i].y);pctx.lineTo(pts[j].x,pts[j].y);pctx.strokeStyle=`rgba(${isDark?'29,158,117':'29,110,82'},${.1*(1-d/90)})`;pctx.lineWidth=.4;pctx.stroke()}}requestAnimationFrame(ploop)}
+ploop();
+const gc=document.getElementById('globe-canvas'),gctx=gc.getContext('2d');
+function sizeG(){const s=Math.min(420,window.innerWidth*.45);gc.width=s;gc.height=s}
+sizeG();window.addEventListener('resize',sizeG);
+const skills3d=['Python','SQL','XGBoost','Power BI','React.js','Pandas','Scikit-learn','NumPy','MariaDB','Java','SMOTE','Matplotlib','Gradio','Spring Boot','MySQL'];
+let rotX=.3,rotY=0,drag=false,lgx=0,lgy=0,vx=0,vy=0;
+const gpts=skills3d.map((s,i)=>{const phi=Math.acos(-1+2*i/skills3d.length),theta=Math.sqrt(skills3d.length*Math.PI)*phi;return{label:s,phi,theta}});
+function rot3d(x,y,z,rx,ry){let y1=y*Math.cos(rx)-z*Math.sin(rx),z1=y*Math.sin(rx)+z*Math.cos(rx);let x2=x*Math.cos(ry)+z1*Math.sin(ry),z2=-x*Math.sin(ry)+z1*Math.cos(ry);return[x2,y1,z2]}
+function drawG(){gctx.clearRect(0,0,gc.width,gc.height);const cx=gc.width/2,cy=gc.height/2,R=gc.width*.38,isDark=html.dataset.theme==='dark';const wires=12;gctx.strokeStyle=isDark?'rgba(29,158,117,.12)':'rgba(29,110,82,.1)';gctx.lineWidth=.5;for(let i=0;i<wires;i++){const lat=(i/wires)*Math.PI;gctx.beginPath();for(let j=0;j<=64;j++){const lng=(j/64)*Math.PI*2,x0=Math.sin(lat)*Math.cos(lng),y0=Math.cos(lat),z0=Math.sin(lat)*Math.sin(lng);const[x1,y1]=rot3d(x0,y0,z0,rotX,rotY);j===0?gctx.moveTo(cx+x1*R,cy-y1*R):gctx.lineTo(cx+x1*R,cy-y1*R)}gctx.stroke()}for(let i=0;i<wires;i++){const lng=(i/wires)*Math.PI*2;gctx.beginPath();for(let j=0;j<=64;j++){const lat=(j/64)*Math.PI,x0=Math.sin(lat)*Math.cos(lng),y0=Math.cos(lat),z0=Math.sin(lat)*Math.sin(lng);const[x1,y1]=rot3d(x0,y0,z0,rotX,rotY);j===0?gctx.moveTo(cx+x1*R,cy-y1*R):gctx.lineTo(cx+x1*R,cy-y1*R)}gctx.stroke()}const proj=gpts.map(p=>{const sx=Math.sin(p.phi)*Math.cos(p.theta),sy=Math.cos(p.phi),sz=Math.sin(p.phi)*Math.sin(p.theta);const[rx2,ry2,rz2]=rot3d(sx,sy,sz,rotX,rotY);const depth=(rz2+1)/2;return{label:p.label,x:cx+rx2*R,y:cy-ry2*R,z:rz2,depth}});proj.sort((a,b)=>a.z-b.z);proj.forEach(p=>{const vis=p.z>-0.1,alpha=vis?Math.max(.15,p.depth*.85+.15):.07,sz=vis?Math.max(9,p.depth*4+9):8,dr=vis?Math.max(2,p.depth*2.5):1.2;gctx.beginPath();gctx.arc(p.x,p.y,dr,0,Math.PI*2);gctx.fillStyle=`rgba(29,158,117,${alpha*(isDark?.9:.75)})`;gctx.fill();if(vis){gctx.font=`${sz}px 'DM Mono',monospace`;gctx.fillStyle=isDark?`rgba(240,239,233,${alpha})`:`rgba(10,10,10,${alpha})`;gctx.textAlign='center';gctx.fillText(p.label,p.x,p.y-dr-3)}});gctx.font="500 13px 'DM Mono',monospace";gctx.fillStyle=isDark?'rgba(240,239,233,.2)':'rgba(10,10,10,.18)';gctx.textAlign='center';gctx.fillText('SKILL SPHERE',cx,cy+4);if(!drag){rotY+=.003+vx*.02;vx*=.95;vy*=.95;rotX+=vy*.02}requestAnimationFrame(drawG)}
+drawG();
+gc.addEventListener('mousedown',e=>{drag=true;lgx=e.clientX;lgy=e.clientY;vx=0;vy=0});
+window.addEventListener('mouseup',()=>drag=false);
+window.addEventListener('mousemove',e=>{if(!drag)return;const dx=e.clientX-lgx,dy=e.clientY-lgy;vx=dx*.005;vy=dy*.005;rotY+=dx*.005;rotX+=dy*.005;lgx=e.clientX;lgy=e.clientY});
+let pi=0,ci=0,del=false,wt=0;
+const tel=document.getElementById('typedTxt');
+function type(){if(wt>0){wt--;setTimeout(type,50);return}const ph=phrases[pi];if(!del){tel.textContent=ph.slice(0,++ci);if(ci===ph.length){del=true;wt=40}setTimeout(type,80)}else{tel.textContent=ph.slice(0,--ci);if(ci===0){del=false;pi=(pi+1)%phrases.length;wt=12}setTimeout(type,40)}}
+setTimeout(type,1200);
+const obs=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('.proj-card,.hack-card').forEach(c=>{c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+</script>
+</body>
+</html>
